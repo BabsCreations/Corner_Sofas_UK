@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Sofas UK sofa collection</title>
+<meta name="claude:search" content="An interactive page-turning catalogue for a UK sofa seller. Readers flip through corner sofas, U-shape sofas, a Chesterfield, 3+2 sofa sets and a recliner, then the colour options, delivery and payment terms and how to order. It looks like a printed furniture lookbook with a deep green cover and highlighted spaces for prices. Also called a flipbook, digital brochure or product catalogue.">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--teal:#1d3b30;--deep:#11241d;--paper:#fbf9f5;--ink:#1f2a2d;--body:#3d4649;--mute:#7f888a;--line:#e4ddd3;--blush:#c09a5f;--blushd:#8a6331;--s:1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 40%,#2a5242 0%,#11241d 60%,#0a1712 100%);color:#eef3f2;font:15px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{height:56px;display:flex;align-items:center;justify-content:center;gap:10px;font:italic 500 24px/1 "Cormorant Garamond",Georgia,serif;color:#f1e6dc}
+.top i{width:6px;height:6px;border-radius:50%;background:var(--blush)}
+.stage{position:absolute;top:56px;bottom:86px;left:64px;right:64px;display:flex;align-items:center;justify-content:center}
+#book{position:relative;width:100%;height:100%}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfdcdb;font-size:15px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(8,22,16,.55);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:5}
+.nav:hover{background:rgba(255,255,255,.12)}.nav:disabled{opacity:.3;cursor:default}
+.nav svg,.bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#prev{left:8px}#next{right:8px}
+.bar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px 10px;border-radius:30px;background:rgba(8,22,16,.82);border:1px solid rgba(255,255,255,.14);z-index:5}
+.bar button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#f3f6f5;display:grid;place-items:center;cursor:pointer}
+.bar button:hover{background:rgba(255,255,255,.1)}.bar button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+#count{padding:0 12px;font-size:15px;white-space:nowrap;color:#dfe7e6}#count b{color:#e2c08a;font-weight:600}
+.sep{width:1px;height:24px;background:rgba(255,255,255,.2);margin:0 6px}
+@media(max-width:620px){.stage{left:8px;right:8px;bottom:80px}.nav{display:none}.top{font-size:20px}}
+
+/* pages */
+.page{background:var(--paper);overflow:hidden}
+.pg{position:absolute;left:0;top:0;width:600px;height:800px;transform:scale(var(--s));transform-origin:0 0;padding:56px 52px;background:var(--paper);color:var(--body);font:15px/1.6 Manrope,system-ui,sans-serif;overflow:hidden}
+.pg h1,.pg h2,.pg h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--teal);line-height:1.02;margin:0}
+.pg h2{font-size:48px;margin:0 0 18px}.pg h3{font-size:40px}
+.pg p{margin:0 0 14px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blushd);margin:0 0 10px!important}
+.lead{font-size:16.5px}
+.note{font-size:12.5px;color:var(--mute)}
+.ph{background:#f6ead2;color:#7a5320;outline:1px dashed #c9a467;border-radius:3px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.foot{position:absolute;left:52px;right:52px;bottom:26px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+
+.cover,.back{background:var(--teal);color:#fff;padding:0}
+.cv-img{position:absolute;left:0;top:0;width:100%;height:68%;object-fit:cover;object-position:40% 60%}
+.cv-shade{position:absolute;left:0;right:0;top:0;height:68%;background:linear-gradient(180deg,rgba(15,33,26,.55) 0%,rgba(15,33,26,0) 22%,rgba(29,59,48,0) 60%,var(--teal) 100%)}
+.cv-top{position:absolute;top:34px;left:52px;font:600 26px/1 "Cormorant Garamond",serif;color:#fff}
+.cv-text{position:absolute;left:52px;right:52px;bottom:52px}
+.cv-kicker{color:#e2c08a;font-size:14px;font-weight:600}
+.cover h1{color:#fff;font-size:88px;line-height:.92;margin:0 0 18px}
+.cv-sub{color:#d5e1df;font-size:17px}
+.cv-ed{color:#9fb7b4;font-size:13px;margin:22px 0 0!important;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:16px;margin:22px 0 0;font-size:13.5px;line-height:1.45}
+.facts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts b{display:block;color:var(--teal);font-size:13px;margin-bottom:4px}
+.wl-img{display:block;width:100%;height:190px;object-fit:cover;border-radius:4px;margin:26px 0 16px}
+.sign{font:italic 500 21px/1.2 "Cormorant Garamond",serif;color:var(--teal)}
+
+.toc{list-style:none;margin:10px 0 30px;padding:0}
+.toc li{display:flex;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.toc li span:first-child{font:500 25px/1.1 "Cormorant Garamond",serif;color:var(--teal)}
+.toc li i{flex:1}
+.toc li span:last-child{font-weight:600;color:var(--blushd)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.strip img{width:100%;height:150px;object-fit:cover;border-radius:3px;display:block}
+
+.bleed{padding:0}
+.bleed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:120px 52px 52px;background:linear-gradient(180deg,rgba(15,33,26,0),rgba(15,33,26,.82) 55%);color:#fff}
+.cap p{color:#e2c08a;font-size:14px;font-weight:600;margin:0 0 8px}
+.cap h2{color:#fff;font-size:60px;margin:0 0 12px}
+.cap span{color:#dbe5e3;font-size:15px}
+.div .cap{padding-top:200px;background:linear-gradient(180deg,rgba(15,33,26,0),rgba(15,33,26,.9) 45%)}
+.div .cap .ph{color:#7a5320}
+
+.price{font:600 28px/1 "Cormorant Garamond",serif;color:var(--blushd);margin:-6px 0 16px!important}
+.ticks{list-style:none;padding:0;margin:0 0 18px}
+.ticks li{position:relative;padding:4px 0 4px 26px}
+.ticks li::before{content:"";position:absolute;left:2px;top:10px;width:12px;height:7px;border-left:2px solid var(--blush);border-bottom:2px solid var(--blush);transform:rotate(-45deg)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:0 0 6px;border-bottom:1px solid var(--teal)}
+.tbl td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{color:var(--teal);font-weight:600;width:42%}
+.tbl+.note{margin-top:12px}
+.dets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.dets figure{margin:0}.dets img{width:100%;height:180px;object-fit:cover;border-radius:3px;display:block}
+.dets figcaption{font-size:12.5px;color:var(--mute);margin-top:6px}
+
+.prod{padding:0}
+.pr-img{position:absolute;left:0;top:0;width:100%;height:440px;object-fit:cover}
+.pr-body{position:absolute;left:52px;right:52px;top:470px}
+.pr-body h3{margin:0 0 6px}
+.pr-sub{font-weight:600;color:var(--teal);font-size:15.5px;margin:0 0 8px!important}
+.pr-desc{font-size:14px;line-height:1.55}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;line-height:1.45}
+.chips b{display:block;color:var(--teal);margin-bottom:3px}
+
+.sws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin:24px 0 6px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px;text-align:center}
+.sw i{width:78px;height:78px;border-radius:50%;box-shadow:inset 0 -8px 16px rgba(0,0,0,.18),inset 0 6px 12px rgba(255,255,255,.25),0 2px 6px rgba(0,0,0,.12)}
+.sw i.empty{box-shadow:none;border:2px dashed #c9a467;background:#fbf5ea}
+
+.bars{margin:18px 0 18px}
+.szr{display:grid;grid-template-columns:128px minmax(0,1fr) 104px;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bn{color:var(--teal);font-weight:600}.bn em{font-style:normal;color:var(--mute);font-weight:500;margin-left:6px}
+.bt{height:20px;background:#efe9e0;border-radius:3px;overflow:hidden}.bt i{display:block;height:100%;background:var(--teal);border-radius:3px}
+.bv{text-align:right;color:var(--body)}
+
+.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 16px}
+.mat{border-top:2px solid var(--teal);padding-top:14px;font-size:13.5px;line-height:1.5}
+.mat h4{margin:0 0 8px;font:600 20px/1.15 "Cormorant Garamond",serif;color:var(--teal)}
+.firm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:11.5px;color:var(--mute);margin:12px 0}
+.ft{height:6px;border-radius:3px;background:linear-gradient(90deg,#efe2c9,var(--teal));position:relative}
+.ft i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid var(--blushd)}
+.mp{font-weight:600;color:var(--teal)}
+
+.steps{list-style:none;padding:0;margin:6px 0 22px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 0 10px 50px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block;color:var(--teal)}
+
+.contact{padding:0}
+.ct-img{position:absolute;left:0;top:0;width:100%;height:290px;object-fit:cover}
+.ct-body{position:absolute;left:52px;right:52px;top:322px}
+.ct-body dl{display:grid;grid-template-columns:170px minmax(0,1fr);margin:0;font-size:14.5px}
+.ct-body dt,.ct-body dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.ct-body dt{color:var(--teal);font-weight:600}
+
+.revs{display:grid;gap:14px;margin:6px 0 22px}
+.revs blockquote{margin:0;padding:14px 0 14px 40px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.revs blockquote::before{content:"\201C";position:absolute;left:0;top:-4px;font:600 56px/1 "Cormorant Garamond",serif;color:var(--blush)}
+.revs cite{display:block;font-style:normal;font-size:12.5px;margin-top:8px}
+.rv-img{width:100%;height:220px;object-fit:cover;border-radius:4px;display:block}
+
+.bk-in{position:absolute;left:52px;right:52px;top:70px;text-align:center}
+.bk-brand{font:600 52px/1 "Cormorant Garamond",serif;color:#fff;margin:0 0 18px!important}
+.bk-line{color:#d5e1df;font-size:16px;margin:0 0 26px!important}
+.bk-c{color:#fff;font-size:15px;margin:0 0 8px!important}
+.back .ph{color:#7a5320}
+.bk-img{position:absolute;left:0;bottom:0;width:100%;height:46%;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+
+.pimg.sm{height:150px}
+.pimg{display:block;width:100%;height:200px;object-fit:cover;border-radius:4px;margin:6px 0 14px}
+.dv{background:var(--teal);color:#d5e1df}
+.dv h2{color:#fff;font-size:64px}
+.dv .eyebrow{color:#e2c08a}
+.dv-in{font-size:15.5px;margin-bottom:22px!important}
+.dv .ph{color:#7a5320}
+.dv-list{list-style:none;margin:0;padding:0}
+.dv-list li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;color:#eef3f2}
+.dv-list img{width:54px;height:40px;object-fit:cover;border-radius:2px}
+.dv-list em{font-style:normal;color:#e2c08a;font-weight:600}
+.dv .foot{color:#9fb7b4;border-color:rgba(255,255,255,.16)}
+.cover .cv-top{font-size:19px;line-height:1.15;right:52px}
+.prom{list-style:none;margin:8px 0 22px;padding:0}
+.prom li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.prom svg{width:40px;height:40px;fill:none;stroke:var(--blushd);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.prom b{display:block;font:600 22px/1.15 "Cormorant Garamond",serif;color:var(--teal)}
+.prom span{font-size:13.5px}
+.sws.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 8px;margin:18px 0 10px}
+.sws.five .sw i{width:56px;height:56px}.sws.five .sw{font-size:12.5px}
+.cities{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
+.cities span{background:#eef2ee;color:var(--teal);border-radius:20px;padding:3px 11px;font-size:13px;font-weight:600}
+.tips{margin:0 0 16px;padding-left:20px;font-size:14px}.tips li{margin-bottom:6px}
+.dv-list li em.ask{color:#9fb7a9;font-weight:500}
+.dv.rng h2{font-size:54px}.dv.rng .dv-in{font-size:14.5px;margin-bottom:14px!important}
+.dv.rng .dv-list li{padding:5px 0;grid-template-columns:44px minmax(0,1fr) auto}
+.dv.rng .dv-list img,.dv.rng .dv-list li>span:first-child{width:44px!important;height:32px!important}
+/* all pages grid */
+.grid{position:fixed;inset:0;background:rgba(5,16,12,.96);z-index:20;display:none;flex-direction:column}
+.grid.on{display:flex}
+.gh{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.gh h2{margin:0;font:italic 500 28px/1 "Cormorant Garamond",serif;color:#f1e6dc}
+.gh button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.thumbs{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:22px 16px;padding:8px 24px 32px}
+.th{background:none;border:0;padding:0;cursor:pointer;color:#dfe7e6;font:13px Manrope,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px}
+.th .tf{width:120px;height:160px;position:relative;overflow:hidden;border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.4);outline:2px solid transparent}
+.th:hover .tf,.th.cur .tf{outline-color:var(--blush)}
+.th .pg{--s:.2}
+</style>
+
+<div class="top"><i></i>Corner Sofas For Sale UK · The Sofa Collection<i></i></div>
+<div class="stage">
+  <div id="book"><div class="load" id="load">Opening the catalogue…</div>
+<div class="page" data-density="hard">
+<div class="pg cover">
+  <img class="cv-img" src="images/cream-channel-corner.jpg" alt="Cream corner sofa in a bright living room" style="object-position:50% 60%">
+  <div class="cv-shade"></div>
+  <div class="cv-top">Corner Sofas For Sale U Shape Sofas For Sale UK</div>
+  <div class="cv-text">
+    <p class="cv-kicker">Corner sofas · U-shape sofas · 3+2 sets · Chesterfields</p>
+    <h1>The Sofa<br>Collection</h1>
+    <p class="cv-sub">Brand new sofas with free home delivery all over the UK</p>
+    <p class="cv-ed">Catalogue 2027</p>
+  </div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Welcome</p>
+  <h2>Comfort meets<br>class</h2>
+  <p class="lead">Upgrade your living room with our collection of brand new sofas and couches. From elegant Chesterfield designs to spacious L-shape and U-shape corner sofas, there's a style for every home and every size of room.</p>
+  <p>In this catalogue you'll find a selection of our sofas, the colours we offer, our delivery and payment terms, and how to order. If you don't see the design you want, message us. We have many more styles available.</p>
+  <div class="facts">
+    <div><b>Delivery</b>Free home delivery all over the UK</div>
+    <div><b>Payment</b>Cash on delivery. Check first, then pay</div>
+    <div><b>Deposit</b>No advance payment required</div>
+  </div>
+  <img class="wl-img" src="images/plum-3-2-set.jpg" alt="Plum 3+2 sofa set" style="object-position:50% 55%">
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>2</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Inside</p>
+  <h2>Contents</h2>
+  <ol class="toc" style="margin-bottom:20px"><li><span>Why shop with us</span><i></i><span>4</span></li><li><span>Our sofa range</span><i></i><span>5</span></li><li><span>Corner and L-shape sofas</span><i></i><span>6</span></li><li><span>Chesterfield sofas</span><i></i><span>9</span></li><li><span>U-shape sofas</span><i></i><span>10</span></li><li><span>3+2 sofa sets</span><i></i><span>12</span></li><li><span>Recliners</span><i></i><span>14</span></li><li><span>Colours and fabrics</span><i></i><span>15</span></li><li><span>Sizes and measuring up</span><i></i><span>16</span></li><li><span>Delivery and payment</span><i></i><span>17</span></li><li><span>How to order</span><i></i><span>18</span></li><li><span>Contact us</span><i></i><span>19</span></li></ol>
+
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>3</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Why shop with us</p>
+  <h2>Buy with<br>confidence</h2>
+  <ul class="prom"><li><svg viewBox="0 0 40 40"><path d="M3 11h20v16H3zM23 17h8l5 6v4H23z"/><circle cx="10" cy="29" r="3"/><circle cx="29" cy="29" r="3"/></svg><div><b>Free home delivery</b><span>All over the UK, straight to your door</span></div></li><li><svg viewBox="0 0 40 40"><rect x="4" y="11" width="32" height="18" rx="2"/><circle cx="20" cy="20" r="4"/><path d="M9 16v8M31 16v8"/></svg><div><b>Cash on delivery</b><span>Pay when your sofa arrives</span></div></li><li><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M13 20.5l5 5 9-10"/></svg><div><b>Check first, then pay</b><span>See your sofa in your home before paying</span></div></li><li><svg viewBox="0 0 40 40"><path d="M6 12h26v18H6z"/><path d="M6 12l20-5v5"/><circle cx="27" cy="21" r="2"/></svg><div><b>No advance payment</b><span>Nothing to pay up front</span></div></li><li><svg viewBox="0 0 40 40"><path d="M5 20V6h14l16 16-14 13z"/><circle cx="12" cy="13" r="2.5"/></svg><div><b>Brand new sofas</b><span>Modern and classic designs at great prices</span></div></li></ul>
+  <img class="pimg" src="images/white-chaise-corner.jpg" alt="" style="height:150px;object-position:50% 55%">
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>4</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg dv rng">
+  <p class="eyebrow">Our sofa range</p>
+  <h2>Every style,<br>every colour</h2>
+  <p class="dv-in">Turkish, velvet, corner and 3+2 sofa sets, in modern and classic designs. Here's what's in this catalogue, plus more styles we can show you on request.</p>
+  <ol class="dv-list"><li><img src="images/cream-channel-corner.jpg" alt=""><span>Corner sofas</span><em class="">6–7</em></li><li><img src="images/white-chaise-corner.jpg" alt=""><span>L-shape sofas</span><em class="">8</em></li><li><img src="images/grey-chesterfield-corner.jpg" alt=""><span>Chesterfield sofas</span><em class="">9</em></li><li><img src="images/taupe-modular-u-shape.jpg" alt=""><span>U-shape sofas</span><em class="">10–11</em></li><li><img src="images/mink-3-2-set.jpg" alt=""><span>3+2 sofa sets</span><em class="">12–13</em></li><li><img src="images/black-recliner-chair.jpg" alt=""><span>Recliner sofas and chairs</span><em class="">14</em></li><li><span style="width:54px;height:40px;border:1px dashed rgba(255,255,255,.3);border-radius:2px"></span><span>Ashton sofa collection</span><em class="ask">Ask us</em></li><li><span style="width:54px;height:40px;border:1px dashed rgba(255,255,255,.3);border-radius:2px"></span><span>2 and 3 seater couches</span><em class="ask">Ask us</em></li><li><span style="width:54px;height:40px;border:1px dashed rgba(255,255,255,.3);border-radius:2px"></span><span>Sofa beds</span><em class="ask">Ask us</em></li></ol>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>5</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/cream-channel-corner.jpg" alt="Cream corner sofa with channel-stitched arms" style="object-position:50% 55%">
+  <div class="pr-body">
+    <p class="eyebrow">Corner sofas</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">Cream corner sofa with channel-stitched arms</p>
+    <p class="pr-desc">A plush corner sofa with channel-stitched arms and base, bolster cushions and a full set of scatter cushions. A calm, elegant centrepiece for a living room.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in cream. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>6</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/cream-velvet-corner.jpg" alt="Plush corner sofa with pillow-back cushions" style="object-position:50% 40%">
+  <div class="pr-body">
+    <p class="eyebrow">Corner sofas</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">Plush corner sofa with pillow-back cushions</p>
+    <p class="pr-desc">A deep, soft corner sofa in a textured plush fabric, with pillow-back cushions and scatter cushions for sinking into.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in cream. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>7</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/white-chaise-corner.jpg" alt="L-shape sofa with chaise end" style="object-position:40% 50%">
+  <div class="pr-body">
+    <p class="eyebrow">L-shape sofas</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">L-shape sofa with chaise end</p>
+    <p class="pr-desc">A modern L-shape sofa with a deep chaise end, in a soft textured white fabric. Chaise side: <span class="ph">[left, right or both]</span>.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in white. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>8</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/grey-chesterfield-corner.jpg" alt="Chesterfield corner sofa with chaise" style="object-position:40% 50%">
+  <div class="pr-body">
+    <p class="eyebrow">Chesterfield sofas</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">Chesterfield corner sofa with chaise</p>
+    <p class="pr-desc">A classic deep-buttoned Chesterfield back and rolled arms, with a chaise end. Shown in light grey on turned wooden feet.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in light grey. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>9</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/taupe-modular-u-shape.jpg" alt="U-shape sofa with footstool" style="object-position:40% 50%">
+  <div class="pr-body">
+    <p class="eyebrow">U-shape sofas</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">U-shape sofa with footstool</p>
+    <p class="pr-desc">A large U-shape sofa with deep seats, soft back cushions and a matching footstool. Room for the whole family.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in taupe. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>10</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/tan-u-shape-recliner.jpg" alt="U-shape recliner sofa with console" style="object-position:40% 50%">
+  <div class="pr-body">
+    <p class="eyebrow">U-shape sofas</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">U-shape recliner sofa with console</p>
+    <p class="pr-desc">A large U-shape sofa with recliner seats <span class="ph">[electric or manual]</span> and a built-in centre console with cup holders.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in tan. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>11</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/mink-3-2-set.jpg" alt="3 seater and 2 seater sofa set" style="object-position:50% 50%">
+  <div class="pr-body">
+    <p class="eyebrow">3+2 sofa sets</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">3 seater and 2 seater sofa set</p>
+    <p class="pr-desc">A matching 3 seater and 2 seater in a soft mink fabric, with pillow-back cushions and scroll arms.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in mink. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>12</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/plum-3-2-set.jpg" alt="3 seater and 2 seater sofa set" style="object-position:40% 50%">
+  <div class="pr-body">
+    <p class="eyebrow">3+2 sofa sets</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">3 seater and 2 seater sofa set</p>
+    <p class="pr-desc">A matching 3 seater and 2 seater in rich plum, with clean square arms and loose back cushions.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in plum. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>13</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/black-recliner-chair.jpg" alt="Recliner armchair" style="object-position:50% 50%;object-fit:contain;background:#fff">
+  <div class="pr-body">
+    <p class="eyebrow">Recliners</p>
+    <h3><span class="ph">[Sofa name]</span></h3>
+    <p class="pr-sub">Recliner armchair</p>
+    <p class="pr-desc">A recliner chair in a black leather-look finish, with quilted detailing and a pull-out footrest <span class="ph">[electric or manual]</span>.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Size</b><span class="ph">[W × D × H cm]</span></div>
+      <div><b>Colours</b>Shown in black. 13 colours, see page 15</div>
+    </div>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>14</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Make it yours</p>
+  <h2>Colours and fabrics</h2>
+  <p>Every colour available, every design available. Choose from these 13 colours:</p>
+  <div class="sws five"><div class="sw"><i style="background:#9b9c99"></i><span>Grey</span></div><div class="sw"><i style="background:#ece3d2"></i><span>Cream</span></div><div class="sw"><i style="background:#d6c2a4"></i><span>Beige</span></div><div class="sw"><i style="background:#232323"></i><span>Black</span></div><div class="sw"><i style="background:#f7f5f0"></i><span>White</span></div><div class="sw"><i style="background:#6b4a34"></i><span>Brown</span></div><div class="sw"><i style="background:#2f4a7a"></i><span>Blue</span></div><div class="sw"><i style="background:#2f5d46"></i><span>Green</span></div><div class="sw"><i style="background:#dba5aa"></i><span>Pink</span></div><div class="sw"><i style="background:#9e2a2b"></i><span>Red</span></div><div class="sw"><i style="background:#46494b"></i><span>Charcoal grey</span></div><div class="sw"><i style="background:#5d3a6b"></i><span>Purple</span></div><div class="sw"><i style="background:#d07a3a"></i><span>Orange</span></div></div>
+  <div class="facts two">
+    <div><b>Fabrics</b>Velvet, <span class="ph">[other fabrics, e.g. chenille, plush, leather-look]</span></div>
+    <div><b>Fabric samples</b><span class="ph">[Can customers see a sample first?]</span></div>
+  </div>
+  <p class="note">Colours on screen can look slightly different from the real fabric.</p>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>15</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Find your fit</p>
+  <h2>Sizes and<br>measuring up</h2>
+  <table class="tbl"><thead><tr><th>Style</th><th>Approximate size</th></tr></thead><tbody><tr><td>2 seater sofa</td><td><span class="ph">[W × D × H cm]</span></td></tr><tr><td>3 seater sofa</td><td><span class="ph">[W × D × H cm]</span></td></tr><tr><td>Corner sofa</td><td><span class="ph">[W × D × H cm]</span></td></tr><tr><td>L-shape sofa with chaise</td><td><span class="ph">[W × D × H cm]</span></td></tr><tr><td>U-shape sofa</td><td><span class="ph">[W × D × H cm]</span></td></tr><tr><td>Recliner chair</td><td><span class="ph">[W × D × H cm]</span></td></tr></tbody></table>
+  <p style="margin-top:20px"><b style="color:var(--teal)">Before you order</b></p>
+  <ul class="tips">
+    <li>Measure the wall or corner where the sofa will go.</li>
+    <li>Check the width of doorways, hallways and stairs on the way in.</li>
+    <li>Leave enough room to walk around the sofa and coffee table.</li>
+    <li>Not sure? Send us your measurements and we'll help you choose.</li>
+  </ul>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>16</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Delivery and payment</p>
+  <h2>Delivered free,<br>paid on arrival</h2>
+  <p>We deliver across the UK, including:</p>
+  <div class="cities"><span>London</span><span>Birmingham</span><span>Manchester</span><span>Leeds</span><span>Bradford</span><span>Liverpool</span><span>Sheffield</span><span>Newcastle</span><span>and more</span></div>
+  <table class="tbl spec"><tbody><tr><td>Delivery</td><td>Free home delivery all over the UK</td></tr><tr><td>Payment</td><td>Cash on delivery</td></tr><tr><td>Check first</td><td>Inspect your sofa, then pay</td></tr><tr><td>Deposit</td><td>No advance payment required</td></tr><tr><td>Delivery time</td><td><span class="ph">[number of days]</span></td></tr><tr><td>Assembly</td><td><span class="ph">[included / not needed / extra]</span></td></tr><tr><td>Guarantee</td><td><span class="ph">[e.g. 12-month frame guarantee]</span></td></tr><tr><td>Returns</td><td><span class="ph">[returns policy]</span></td></tr></tbody></table>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>17</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Ordering is simple</p>
+  <h2>How to order</h2>
+  <ol class="steps"><li><b>Choose your sofa</b><span>Pick a design from this catalogue, or ask us for more styles.</span></li><li><b>Pick your colour</b><span>Choose from our 13 colours on page 15.</span></li><li><b>Message us on Facebook</b><span>Send the sofa and colour to Corner Sofas For Sale U Shape Sofas For Sale UK. We'll reply with the price, photos and availability.</span></li><li><b>We deliver for free</b><span>We arrange delivery to your home, anywhere in the UK.</span></li><li><b>Check it, then pay</b><span>Inspect your new sofa and pay cash on delivery. No advance payment.</span></li></ol>
+  <img class="pimg" src="images/cream-velvet-corner.jpg" alt="" style="height:170px;object-position:50% 45%">
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>18</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg contact">
+  <img class="ct-img" src="images/taupe-modular-u-shape.jpg" alt="" style="object-position:40% 45%">
+  <div class="ct-body">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Contact us</h2>
+    <dl>
+      <dt>Facebook</dt><dd>Corner Sofas For Sale U Shape Sofas For Sale UK</dd>
+      <dt>WhatsApp</dt><dd><span class="ph">[to be added]</span></dd>
+      <dt>Showroom</dt><dd><span class="ph">[address, if customers can visit]</span></dd>
+      <dt>Opening hours</dt><dd><span class="ph">[days and times]</span></dd>
+      <dt>Delivery</dt><dd>Free, all over the UK</dd>
+    </dl>
+  </div>
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>19</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Happy customers</p>
+  <h2>What our customers say</h2>
+  <div class="revs"><blockquote><span class="ph">[Add a real customer review here]</span><cite><span class="ph">[Customer name, town]</span></cite></blockquote><blockquote><span class="ph">[Add a real customer review here]</span><cite><span class="ph">[Customer name, town]</span></cite></blockquote><blockquote><span class="ph">[Add a real customer review here]</span><cite><span class="ph">[Customer name, town]</span></cite></blockquote></div>
+  <img class="rv-img" src="images/mink-3-2-set.jpg" alt="" style="object-position:50% 50%">
+  <div class="foot"><span>Corner Sofas For Sale U Shape Sofas For Sale UK</span><span>20</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg bleed">
+  <img src="images/tan-u-shape-recliner.jpg" alt="Tan U-shape sofa" style="object-position:35% 50%">
+  <div class="cap"><p>Seen something you like?</p><h2>Message us<br>today</h2><span>For prices, photos and available designs</span></div>
+</div></div>
+<div class="page" data-density="hard">
+<div class="pg back">
+  <div class="bk-in">
+    <p class="bk-brand" style="font-size:40px;line-height:1.05">Corner Sofas For Sale U Shape Sofas For Sale UK</p>
+    <p class="bk-line">Free home delivery all over the UK<br>Cash on delivery · Check first, then pay</p>
+    <p class="bk-c">Message us on Facebook to order</p>
+    <p class="bk-c">WhatsApp: <span class="ph">[to be added]</span></p>
+  </div>
+  <img class="bk-img" src="images/cream-channel-corner.jpg" alt="" style="object-position:50% 60%">
+</div></div>
+  </div>
+</div>
+<button class="nav" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button class="nav" id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<div class="bar" role="toolbar" aria-label="Flipbook controls">
+  <button id="first" aria-label="First page"><svg viewBox="0 0 24 24"><path d="M17 18l-6-6 6-6M7 6v12"/></svg></button>
+  <button id="prev2" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span id="count">Page <b>1</b> of 22</span>
+  <button id="next2" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <span class="sep"></span>
+  <button id="all" aria-label="All pages"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+  <button id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div class="grid" id="grid" role="dialog" aria-label="All pages">
+  <div class="gh"><h2>All pages</h2><button id="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+
+<script src="page-flip.browser.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const book = $('book');
+  const pages = [...book.querySelectorAll('.page')];
+  const N = pages.length;
+
+  // thumbnails, cloned before the flipbook takes over the pages
+  $('thumbs').innerHTML = pages.map((p, i) => `<button class="th" data-i="${i}"><span class="tf">${p.innerHTML}</span>Page ${i + 1}</button>`).join('');
+
+  const pf = new St.PageFlip(book, {
+    width: 600, height: 800, size: 'stretch', minWidth: 260, maxWidth: 900, minHeight: 340, maxHeight: 1200,
+    showCover: true, maxShadowOpacity: 0.45, mobileScrollSupport: false, autoSize: false, flippingTime: 900
+  });
+  pf.loadFromHTML(pages);
+  $('load').remove();
+
+  const scale = () => {
+    const w = pf.getBoundsRect()?.pageWidth || 600;
+    book.style.setProperty('--s', (w / 600).toFixed(4));
+  };
+  const count = () => {
+    const i = pf.getCurrentPageIndex();
+    const single = pf.getOrientation() === 'portrait' || i === 0 || i === N - 1;
+    $('count').innerHTML = single ? `Page <b>${i + 1}</b> of ${N}` : `Pages <b>${i + 1}–${i + 2}</b> of ${N}`;
+    const atStart = i === 0, atEnd = i >= N - (single ? 1 : 2);
+    $('prev').disabled = $('prev2').disabled = $('first').disabled = atStart;
+    $('next').disabled = $('next2').disabled = atEnd;
+    document.querySelectorAll('.th').forEach(t => t.classList.toggle('cur', +t.dataset.i === i || (!single && +t.dataset.i === i + 1)));
+  };
+  pf.on('flip', count);
+  pf.on('changeOrientation', () => { scale(); count(); });
+  pf.on('update', scale);
+  window.addEventListener('resize', () => { pf.update(); scale(); count(); });
+  scale(); count();
+
+  const next = () => pf.flipNext(), prev = () => pf.flipPrev();
+  $('next').onclick = $('next2').onclick = next;
+  $('prev').onclick = $('prev2').onclick = prev;
+  $('first').onclick = () => pf.flip(0);
+  document.addEventListener('keydown', e => {
+    if ($('grid').classList.contains('on')) { if (e.key === 'Escape') $('grid').classList.remove('on'); return; }
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'Home') pf.flip(0);
+  });
+  $('all').onclick = () => { $('grid').classList.add('on'); $('close').focus(); };
+  $('close').onclick = () => $('grid').classList.remove('on');
+  $('thumbs').onclick = e => {
+    const t = e.target.closest('.th'); if (!t) return;
+    $('grid').classList.remove('on');
+    pf.turnToPage(+t.dataset.i); count();
+  };
+  $('fs').onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (err) { $('fs').disabled = true; }
+  };
+}
+</script>
+</body>
+</html>
